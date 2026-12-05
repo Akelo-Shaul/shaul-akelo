@@ -1,6 +1,7 @@
 'use client'
 
-import { Project, getProjectLink } from "@/data/projects"
+import { Project, getProjectLink, TESTER_ANCHOR } from "@/data/projects"
+import TesterSignup from "./TesterSignup"
 import CaseSections from "./sections/CaseSections"
 import { useEffect, useRef } from "react"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
@@ -132,9 +133,12 @@ export default function UICaseStudyScreen({ project }: { project: Project }) {
             {project.description}
           </p>
 
-          {projectLink && (
-            <div>
-              <Button label="See Project" href={projectLink} external />
+          {(projectLink || project.tester) && (
+            <div className="flex flex-wrap gap-6">
+              {projectLink && <Button label="See Project" href={projectLink} external />}
+              {project.tester && (
+                <Button label="Become a Tester" href={`#${TESTER_ANCHOR}`} outline morph={false} />
+              )}
             </div>
           )}
         </section>
@@ -146,6 +150,7 @@ export default function UICaseStudyScreen({ project }: { project: Project }) {
               <CaseSections section={section} />
             </div>
           ))}
+          {project.tester && <TesterSignup project={project} tester={project.tester} />}
         </div>
 
       </div>

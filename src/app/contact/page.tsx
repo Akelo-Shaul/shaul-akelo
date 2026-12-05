@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
     title: 'Contact',
     description:
-        'Get in touch with Shaul Akelo about a website, 3D environment, or animation project. Request a tailored quote, or book a consultation.',
+        'Hire Shaul Akelo for software development, data science, or dashboards. Based in Nairobi, Kenya, working worldwide. Request a tailored quote or book a consultation.',
     alternates: {
         canonical: '/contact',
     },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
         url: '/contact',
         title: 'Contact — Shaul Akelo',
         description:
-            'Get in touch with Shaul Akelo about a website, 3D environment, or animation project. Request a tailored quote, or book a consultation.',
+            'Hire Shaul Akelo for software development, data science, or dashboards. Based in Nairobi, Kenya, working worldwide. Request a tailored quote or book a consultation.',
     },
 }
 

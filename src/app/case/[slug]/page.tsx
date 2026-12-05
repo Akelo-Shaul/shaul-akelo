@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Category-derived so each case study reads as its own thing rather than every page claiming to
   // be a UI/UX one: "Pizza App UI/UX Case Study", "MazeMob Software Case Study",
-  // "Room 3D Animation Case Study".
+  // "The Room Interactive 3D Web Experiment Case Study".
   const title = `${project.name} ${project.category} Case Study`
 
   return {

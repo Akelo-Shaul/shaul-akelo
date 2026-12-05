@@ -57,10 +57,11 @@ export default function About() {
             <SectionLabel label="ABOUT SHAUL AKELO" dark />
 
             <p ref={aboutTextRef} className="md:text-center text-black text-3xl md:text-5xl font-medium max-w-3xl">
-            We bring data to life through
-            skill and innovation. Trusted by
-            organizations who demand precision,
-            delivery and care.
+            I&apos;m a software developer and data
+            scientist based in Nairobi. I build
+            full-stack web applications and data
+            solutions that help businesses make
+            better decisions, faster.
             </p>
 
             <Button label="WHO I AM" href="/about" />

@@ -3,6 +3,37 @@
 All notable changes to this project are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased] — 2026-12-05
+
+Rebrand to software development and data science, aimed at winning clients.
+
+### Changed
+
+- **Positioning and copy** across the home, about, services, contact and project pages: "Building
+  data-driven software for businesses that move fast", written in the first person, with Nairobi
+  as the base.
+- **SEO metadata**: titles, descriptions, OG image text and JSON-LD (`jobTitle`, `knowsAbout`,
+  Nairobi location, Google Business Profile in `sameAs`).
+- **Services** are now Software Development (`/services/web-development`), Data Science &
+  Dashboards (`/services/data-science`, new), UI/UX Design and Video Editing (new).
+  `/services/3d-animation` is removed.
+- **The Room** is relabelled "Interactive 3D Web Experiment"; the projects tab is "Interactive 3D".
+- **Contact email** is `hello@shaulakelo.com` everywhere. Quote requests default to `hello@`,
+  tester sign-ups to `testers@`.
+- **Contact page** address section shows "Based in Nairobi, Kenya" (linked to the Google Business
+  Profile) and a "Leave a Google review" link.
+
+### Added
+
+- **Rooted** and **Courage & Care Initiative** projects with full case studies and images.
+- **"Become a Tester"** sign-up for Rooted (`/case/rooted`), posting to the new `/api/tester`
+  route, which emails sign-ups through Resend. Any project with a `tester` field gets the section.
+- `TESTER_TO_EMAIL` in `.env.example`.
+
+### Removed
+
+- `docs/` from version control. It is now git-ignored and kept locally.
+
 ## [Unreleased] — 2026-08-06
 
 Added the commercial half of the SEO surface. The site could rank for the work

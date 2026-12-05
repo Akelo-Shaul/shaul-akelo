@@ -66,8 +66,8 @@ export default function Hero() {
                 {/* h1, not p — see the note in home/Hero.tsx. Tailwind preflight makes the tag
                     change purely semantic. */}
                 <h1 ref={heroTextRef} className="text-center text-black text-4xl md:text-5xl font-medium max-w-xl">
-                Passionately shaping code
-                into community and returns
+                Software developer and data
+                scientist based in Nairobi
                 </h1>
             </div>
             <div className="relative w-full h-[200px] md:h-[500px] mb-10">

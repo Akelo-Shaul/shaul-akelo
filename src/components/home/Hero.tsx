@@ -86,7 +86,7 @@ export default function Hero() {
                     topic up as a heading. Tailwind's preflight resets heading font-size/weight to
                     inherit, so the tag change is purely semantic — the classes still drive the look. */}
                 <h1 ref={herotitleRef} className="herotitle text-white text-4xl md:text-5xl md:font-medium text-center max-w-xs md:max-w-2xl mx-auto leading-tighter">
-                    Building systems for the world&apos;s best achievers.
+                    Building data-driven software for businesses that move fast.
                 </h1>
                 
             </div>
@@ -100,15 +100,12 @@ export default function Hero() {
                     <div className="col-span-1 md:col-start-2 md:col-span-2 h-px bg-white/30 mb-6 ml-0 md:ml-28" />
 
                     <div className="justify-self-start md:justify-self-center mb-6">
-                        <SectionLabel label="Glazing Specialists" />
+                        <SectionLabel label="Software Development · Data Science" />
                     </div>
 
                     {/* Right — description */}
                     <p className="justify-self-start md:justify-self-end text-white text-sm font-medium max-w-xs leading-relaxed">
-                    We connect you to the world and the world to you through
-                    research, design and engineering of your needs( shaping an
-                    image of your dream). Achieved at low latency, high performance 
-                    and smooth installation.
+                        I design and engineer web applications, data pipelines, and interactive dashboards — from concept to deployment.
                     </p>
 
                 </div>

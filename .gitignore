@@ -46,3 +46,6 @@ public/models/room.glb
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local working docs (content guide, domain/email runbook, SEO notes). Kept on this machine only.
+/docs/

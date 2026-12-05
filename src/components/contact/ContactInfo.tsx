@@ -94,7 +94,7 @@ export default function ContactInfo() {
             <div className="flex flex-col gap-8 my-10">
                 <SectionLabel label="CONTACT" dark/>
                 {/* h1, not p — see the note in home/Hero.tsx. */}
-                <h1 ref={contactInfoTextRef} className="text-black text-4xl md:text-5xl md:font-medium  max-w-xs md:max-w-xl leading-tighter">Every great build begins with understanding</h1>
+                <h1 ref={contactInfoTextRef} className="text-black text-4xl md:text-5xl md:font-medium  max-w-xs md:max-w-xl leading-tighter">Let&apos;s build something that works</h1>
             </div>
 
             <div className="md:my-20 flex  flex-col md:flex-row text-black border-t border-gray-300 pt-4 gap-8">
@@ -103,12 +103,12 @@ export default function ContactInfo() {
                 </div>
                 <div className="flex flex-col md:flex-row flex-1 gap-4">
                     <div className="flex-1">
-                        <p>Talk To Us</p>
+                        <p>Call Me</p>
                         <a href="tel:+254115089122" className="hover:underline">+254 115 089 122</a>
                     </div>
                     <div className="flex-1">
-                        <p>Write Us</p>
-                        <a href="mailto:shaulakelo@gmail.com" className="hover:underline">shaulakelo@gmail.com</a>
+                        <p>Email Me</p>
+                        <a href="mailto:hello@shaulakelo.com" className="hover:underline">hello@shaulakelo.com</a>
                     </div>
                 </div>
 
@@ -120,20 +120,42 @@ export default function ContactInfo() {
                 </div>
                 <div className="flex flex-col md:flex-row flex-1 gap-4">
                     <div className="flex-1">
-                        <p>Talk To Us</p>
-                        <a href="tel:+254115089122" className="hover:underline">+254 115 089 122</a>
-                    </div>
-                    <div className="flex-1">
-                        <p>Need Help?</p>
-                        {/* Opens the quote drawer. Styled to match the phone link above it
-                            rather than as a filled button, so the two columns stay balanced. */}
-                        <button
-                            type="button"
-                            onClick={openQuote}
-                            className="text-left hover:underline"
+                        {/* Links to the Google Business Profile — same entity as the sameAs entry
+                            in the root layout's schema. */}
+                        <a
+                            href="https://g.page/r/CR9K1sTm5WS2EAI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:underline"
                         >
-                            GET A QUOTE
-                        </button>
+                            Nairobi, Kenya
+                        </a>
+                        <p className="text-gray-600">Working with clients worldwide</p>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4">
+                        <div>
+                            <p>Need Help?</p>
+                            {/* Opens the quote drawer. Styled to match the links beside it
+                                rather than as a filled button, so the columns stay balanced. */}
+                            <button
+                                type="button"
+                                onClick={openQuote}
+                                className="text-left hover:underline"
+                            >
+                                GET A QUOTE
+                            </button>
+                        </div>
+                        <div>
+                            <p>Worked With Me?</p>
+                            <a
+                                href="https://g.page/r/CR9K1sTm5WS2EAI/review"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:underline"
+                            >
+                                LEAVE A GOOGLE REVIEW
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -144,10 +166,10 @@ export default function ContactInfo() {
             <div ref={imgSectRef} className="flex flex-col md:flex-row items-center justify-center text-black gap-10 md:gap-4 md:p-10">
                 {/* Text */}
                 <div className="flex flex-col gap-10 md:gap-16 w-full md:max-w-2xl">
-                    <h3 ref={imgSectTextRef} className="text-3xl md:text-4xl font-medium text-gray-900">Share your ideas, and we’ll shape them into a detailed proposal that reflects your goals with precision and care.</h3>
+                    <h3 ref={imgSectTextRef} className="text-3xl md:text-4xl font-medium text-gray-900">Share your idea, and I’ll turn it into a detailed proposal covering scope, timeline, and cost.</h3>
                     <div className="flex flex-col gap-3 max-w-xs md:ml-auto md:mr-20">
                         <SectionLabel label="Have a clear vision in mind?" dark/>
-                        <p className="md:text-sm text-gray-600 mt-2">If you already have a concept or clear idea for your digital project, you can request a tailored quote right away. Simply fill in the form with as much detail as possible—our team will translate your vision into a precise proposal that fits your needs.</p>
+                        <p className="md:text-sm text-gray-600 mt-2">If you already have a concept or clear idea for your digital project, you can request a tailored quote right away. Fill in the form with as much detail as possible, and I’ll translate it into a precise proposal that fits your needs.</p>
                     </div>
                 </div>
 

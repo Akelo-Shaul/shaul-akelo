@@ -254,7 +254,7 @@ export default function BottomNav() {
                     </div>
                     <div className="flex flex-col gap-1">
                       <a href="tel:+254115089122" className="transition-colors hover:text-white">+254 115 089 122</a>
-                      <a href="mailto:shaulakelo@gmail.com" className="transition-colors hover:text-white">shaulakelo@gmail.com</a>
+                      <a href="mailto:hello@shaulakelo.com" className="transition-colors hover:text-white">hello@shaulakelo.com</a>
                     </div>
                   </motion.div>
 

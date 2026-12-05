@@ -150,8 +150,8 @@ export default async function ServicePage({ params }: Props) {
                     Start a {service.name.toLowerCase()} project
                 </h2>
                 <p className="text-lg text-gray-600 max-w-3xl">
-                    Share your idea with as much detail as you have, and we&apos;ll translate it into a
-                    precise, tailored proposal that reflects your goals.
+                    Share your idea with as much detail as you have, and I&apos;ll turn it into a
+                    tailored proposal covering scope, timeline, and cost.
                 </p>
                 <div>
                     <Button label="GET IN TOUCH" href="/contact" />

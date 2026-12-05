@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Shaul Akelo is a developer and designer building websites, 3D environments, and animations. Read the approach behind the work, and what clients say about it.',
+    'Shaul Akelo is a software developer and data scientist in Nairobi, building full-stack web applications, data pipelines, and dashboards that help businesses decide faster.',
   alternates: {
     canonical: '/about',
   },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: '/about',
     title: 'About — Shaul Akelo',
     description:
-      'Shaul Akelo is a developer and designer building websites, 3D environments, and animations. Read the approach behind the work, and what clients say about it.',
+      'Shaul Akelo is a software developer and data scientist in Nairobi, building full-stack web applications, data pipelines, and dashboards that help businesses decide faster.',
   },
 }
 

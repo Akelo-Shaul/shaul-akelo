@@ -6,15 +6,15 @@ export type FAQ = {
 export const faqs: FAQ[] = [
     {
         question: 'What kind of work do you do?',
-        answer: 'We design and build systems for teams and individuals who move fast — from data-driven products to custom software architecture. Every engagement is grounded in research, design, and engineering tailored to what you actually need.',
+        answer: 'I build software and data solutions for businesses that move fast: full-stack web applications, APIs, and Android apps on the software side, data pipelines, analytics, and interactive dashboards on the data side, and UI/UX design for web and mobile apps. I also take on a small amount of video editing for brands and product launches.',
     },
     {
         question: 'Who do you typically work with?',
-        answer: 'We work with organizations and founders who demand precision, delivery, and care — from early-stage builders shaping a first product to established teams that need reliable systems at scale.',
+        answer: 'Founders building a first product, and small and growing businesses that need custom software or want to make better use of their data. I am based in Nairobi, Kenya, and work remotely with clients worldwide.',
     },
     {
         question: 'How do I get a proposal for my project?',
-        answer: 'Share your idea through our contact form with as much detail as possible. We\'ll review it and translate your vision into a precise, tailored proposal that reflects your goals.',
+        answer: 'Share your idea through the contact form or the Get a Quote button with as much detail as possible. I\'ll review it and reply with a tailored proposal covering scope, timeline, and cost.',
     },
     {
         question: 'I already have a clear concept — can we skip ahead?',
@@ -22,10 +22,10 @@ export const faqs: FAQ[] = [
     },
     {
         question: 'What does your process look like?',
-        answer: 'Each phase carries the same intent: understand before we create, refine before we build, and craft with care that lasts. We move from research and design through engineering to delivery.',
+        answer: 'Understand before building, refine before shipping. We agree the scope first, then move from design through development to deployment, with working progress shared along the way rather than only at the end.',
     },
     {
         question: 'How can I get in touch or book a consultation?',
-        answer: 'You can call us at +254 115 089 122 or email shaulakelo@gmail.com. If you need guidance before committing to a project, you can also book a consultation directly.',
+        answer: 'Call +254 115 089 122 or email hello@shaulakelo.com. If you need guidance before committing to a project, you can also book a consultation.',
     },
 ]

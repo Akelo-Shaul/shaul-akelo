@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
     title: 'Services',
     description:
-        'Web and software development, UI/UX design, and 3D environments and animation — built end to end, for brands and products that need to be shown rather than described.',
+        'Software development, data science, and UI/UX design services from Nairobi — web apps, APIs, data pipelines, dashboards, and app design, plus video editing.',
     alternates: {
         canonical: '/services',
     },
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
         url: '/services',
         title: 'Services — Shaul Akelo',
         description:
-            'Web and software development, UI/UX design, and 3D environments and animation — built end to end, for brands and products that need to be shown rather than described.',
+            'Software development, data science, and UI/UX design services from Nairobi — web apps, APIs, data pipelines, dashboards, and app design, plus video editing.',
     },
 }
 
-// An ItemList of the three service pages. This is the hub Google crawls to find them, and it
+// An ItemList of the service pages. This is the hub Google crawls to find them, and it
 // mirrors the visible list below rather than describing anything that isn't on the page.
 const listSchema = {
     '@context': 'https://schema.org',
@@ -46,11 +46,11 @@ export default function ServicesPage() {
             <section className="px-5 md:px-8 pt-30 md:pt-40 pb-16 flex flex-col gap-8">
                 <SectionLabel label="Services" dark />
                 <h1 className="text-4xl md:text-5xl md:font-medium max-w-xs md:max-w-2xl leading-tighter">
-                    What we build
+                    Software and data solutions for growing businesses
                 </h1>
                 <p className="text-xl text-gray-600 max-w-2xl">
-                    Three disciplines, one engagement. Research, design, and engineering tailored to
-                    what you actually need.
+                    Web applications, data pipelines, and dashboards, from concept to deployment.
+                    One developer who understands both the software and the data behind it.
                 </p>
             </section>
 
@@ -74,7 +74,7 @@ export default function ServicesPage() {
                     Not sure which one you need?
                 </h2>
                 <p className="text-lg text-gray-600 max-w-3xl">
-                    Most projects touch more than one. Share your idea and we&apos;ll shape it into a
+                    Most projects touch more than one. Share your idea and I&apos;ll shape it into a
                     proposal that covers the whole scope.
                 </p>
                 <div>

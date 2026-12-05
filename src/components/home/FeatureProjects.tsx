@@ -64,7 +64,7 @@ export default function FeatureProjects() {
 
             <div className="flex flex-col items-start gap-8">
                 <h2 ref={featureProjectsTextRef} className="text-black text-4xl md:text-5xl font-medium leading-[1.05] max-w-2xl">
-                Each project tells its own story of collaboration and precision.
+                Software, data, and design work built for real users.
                 </h2>
 
                 {/* <button className='w-fit px-6 py-1 bg-black text-white'>

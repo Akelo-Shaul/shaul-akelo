@@ -106,7 +106,7 @@ export default function SWProjectCard({ project }: {project: Project}) {
                 {/* buttons section */}
                 <div className="m-3 mt-6 flex flex-wrap items-center gap-3 md:mt-3">
                     {projectLinks.map((link) => (
-                        <Button key={link.href} label={link.label} href={link.href} external />
+                        <Button key={link.href} label={link.label} href={link.href} external={link.external ?? true} />
                     ))}
                 </div>
 

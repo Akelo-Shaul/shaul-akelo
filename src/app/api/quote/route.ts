@@ -5,14 +5,14 @@ import { MAX_FILE_BYTES, MAX_TOTAL_BYTES } from "@/data/quote"
 //
 // Set these in the deploy environment (Vercel > Settings > Environment Variables):
 //   RESEND_API_KEY  — required to actually send
-//   QUOTE_TO_EMAIL  — where submissions land (defaults to the address below)
+//   QUOTE_TO_EMAIL  — where submissions land (defaults to hello@, forwarded by Cloudflare Email Routing)
 //   QUOTE_FROM_EMAIL— a sender on a domain you've verified with Resend
 //
 // Without RESEND_API_KEY the route still validates and returns 200, logging the submission to the
 // server console. That keeps the form usable in local dev and stops a missing key from silently
 // looking like a broken form to a visitor.
 
-const TO = process.env.QUOTE_TO_EMAIL ?? 'shaulakelo@gmail.com'
+const TO = process.env.QUOTE_TO_EMAIL ?? 'hello@shaulakelo.com'
 const FROM = process.env.QUOTE_FROM_EMAIL ?? 'onboarding@resend.dev'
 
 const escapeHtml = (s: string) =>

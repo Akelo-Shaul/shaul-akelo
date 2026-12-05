@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   // `default` is the tab title for any page that doesn't set its own; `template` wraps ones
   // that do, so a future `title: 'About'` renders as "About — Shaul Akelo".
   title: {
-    default: "Shaul Akelo — Software Developer, Animator & UI/UX Designer",
+    default: "Shaul Akelo — Software Developer & Data Scientist in Nairobi",
     template: "%s — Shaul Akelo",
   },
   description: SITE_DESCRIPTION,
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_US",
     url: "/",
-    title: "Shaul Akelo — Software Developer, Animator & UI/UX Designer",
+    title: "Shaul Akelo — Software Developer & Data Scientist in Nairobi",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shaul Akelo — Software Developer, Animator & UI/UX Designer",
+    title: "Shaul Akelo — Software Developer & Data Scientist in Nairobi",
     description: SITE_DESCRIPTION,
   },
   // Declared here rather than as app/icon.gif — Next's icon file convention only accepts
@@ -72,6 +72,8 @@ const PROFILES = [
   "https://www.instagram.com/official_shaul_/",
   "https://www.youtube.com/@shaulakelo",
   "https://x.com/AkeloShaul21681",
+  // Google Business Profile — ties the site to the Maps/Search listing for the same entity.
+  "https://g.page/r/CR9K1sTm5WS2EAI",
 ];
 
 /**
@@ -92,17 +94,27 @@ const graphSchema = {
       name: "Shaul Akelo",
       url: SITE_URL,
       image: `${SITE_URL}/about.webp`,
-      email: "mailto:shaulakelo@gmail.com",
-      jobTitle: "Software Developer, Animator & UI/UX Designer",
+      email: "mailto:hello@shaulakelo.com",
+      jobTitle: "Software Developer & Data Scientist",
       description: SITE_DESCRIPTION,
       knowsAbout: [
-        "Web Development",
-        "3D Environments",
-        "Animation",
+        "Software Development",
+        "Full-Stack Web Development",
+        "Data Science",
+        "Data Pipelines",
+        "Dashboards and Data Visualization",
+        "API Development",
+        "Android Development",
         "UI/UX Design",
-        "Three.js",
+        "React",
         "Next.js",
+        "Python",
+        "Video Editing",
       ],
+      homeLocation: {
+        "@type": "Place",
+        name: "Nairobi, Kenya",
+      },
       sameAs: PROFILES,
     },
     {
@@ -111,11 +123,16 @@ const graphSchema = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/opengraph-image`,
-      email: "mailto:shaulakelo@gmail.com",
+      email: "mailto:hello@shaulakelo.com",
       telephone: "+254115089122",
       description: SITE_DESCRIPTION,
       founder: { "@id": `${SITE_URL}/#person` },
-      // Global by choice — the studio works remotely rather than targeting a local market.
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Nairobi",
+        addressCountry: "KE",
+      },
+      // Based in Nairobi, but works remotely with clients anywhere.
       areaServed: "Worldwide",
       sameAs: PROFILES,
     },

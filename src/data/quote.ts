@@ -3,8 +3,9 @@
 
 export const services = [
     'Software Development',
+    'Data Science & Dashboards',
     'UI/UX Design',
-    '3D & Animation',
+    'Video Editing',
     'Other',
 ] as const
 

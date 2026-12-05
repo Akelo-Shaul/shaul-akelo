@@ -1,8 +1,8 @@
 /**
- * The three things the studio sells, as pages someone can land on with hiring intent.
+ * The four things the studio sells, as pages someone can land on with hiring intent.
  *
- * Case studies rank for *projects* ("pizza app case study"); these rank for *hiring* ("3d
- * animation for brands"). They are different queries from different people at different stages,
+ * Case studies rank for *projects* ("pizza app case study"); these rank for *hiring* ("data
+ * dashboard developer"). They are different queries from different people at different stages,
  * which is why both exist.
  *
  * The copy here is drafted from what the site already claims elsewhere — the manifesto, the FAQs,
@@ -34,90 +34,109 @@ export type Service = {
 export const services: Service[] = [
     {
         slug: 'web-development',
-        name: 'Web & Software Development',
-        tagline: 'Sites and systems built to hold up under real use.',
+        name: 'Software Development',
+        tagline: 'Web applications, APIs, and mobile apps built to hold up under real use.',
         description:
-            'Custom web and software development — marketing sites, web apps, and mobile builds, engineered for performance and shipped end to end.',
+            'Full-stack software development in Nairobi — web applications, APIs, and Android apps, designed, engineered, and shipped end to end for growing businesses.',
         includes: [
-            'Marketing sites and landing pages',
-            'Web applications and dashboards',
-            'Mobile applications, shipped to the store',
-            'API and backend architecture',
+            'Full-stack web applications (React, Next.js)',
+            'REST APIs and backend architecture',
+            'Android and mobile apps, shipped to the store',
+            'Business websites and landing pages built to convert',
             'Performance, accessibility, and SEO groundwork',
         ],
         sections: [
             {
                 heading: 'What you get',
-                body: 'A build that is fast on real devices and real connections, structured so the next person to touch it can. We work from research and design through engineering to delivery, and the handover includes the reasoning, not just the repository.',
+                body: 'Software that is fast on real devices and real connections, and structured so the next developer to touch it can. I work from concept and interface design through engineering to deployment, and the handover includes the reasoning, not just the repository.',
             },
             {
-                heading: 'How we work',
-                body: 'Every phase carries the same intent: understand before we create, refine before we build, and craft with care that lasts. That means the scope is agreed before code is written, and you see progress as it happens rather than at the end.',
+                heading: 'How I work',
+                body: 'Understand before building, refine before shipping. Scope is agreed before code is written, you see working progress as it happens rather than at the end, and every release is tested on the devices your customers actually use.',
             },
             {
                 heading: 'Who this is for',
-                body: 'Founders shaping a first product, and established teams that need reliable systems at scale. If you already have a clear concept, we can skip the discovery phase and quote directly from your scope.',
+                body: 'Founders turning an idea into a first product, and businesses that have outgrown spreadsheets and off-the-shelf tools. If you already have a clear concept, we can skip discovery and quote directly from your scope.',
             },
         ],
-        relatedProjects: ['mazemob'],
+        relatedProjects: ['rooted', 'courage-care-initiative', 'mazemob'],
+    },
+    {
+        slug: 'data-science',
+        name: 'Data Science & Dashboards',
+        tagline: 'Turn the data you already have into decisions you can act on.',
+        description:
+            'Data science services — data pipelines, analytics, and interactive dashboards that turn raw business data into clear, timely decisions. Based in Nairobi, working worldwide.',
+        includes: [
+            'Interactive dashboards and KPI reporting',
+            'Data pipelines, ETL, and automation',
+            'Data cleaning, analysis, and modelling',
+            'Data visualization for reports and stakeholders',
+            'Dashboards embedded in your web application',
+        ],
+        sections: [
+            {
+                heading: 'What you get',
+                body: 'A clear view of what is happening in your business, updated automatically instead of rebuilt by hand every week. Raw data is cleaned, connected, and presented in dashboards your team will actually open.',
+            },
+            {
+                heading: 'How I work',
+                body: 'We start from the decisions you need to make, not the data you happen to have. From there I map the sources, build a reliable pipeline, and design the dashboard around the few numbers that matter, then iterate with the people who use it.',
+            },
+            {
+                heading: 'Who this is for',
+                body: 'Teams drowning in spreadsheets, businesses that want to understand sales, customers, or operations better, and products that need analytics built in. Because I also build software, the data work plugs straight into your systems.',
+            },
+        ],
+        relatedProjects: [],
     },
     {
         slug: 'ui-ux-design',
         name: 'UI/UX Design',
         tagline: 'Interfaces people move through without thinking about them.',
         description:
-            'UI/UX design grounded in research and prototyping — user flows, interface design, and design systems that reduce friction and get built.',
+            'UI/UX design for web and mobile apps — user research, wireframes, prototypes, and design systems that reduce friction and are built with development in mind.',
         includes: [
             'User research and journey mapping',
             'Wireframes and interactive prototypes',
-            'Interface design and visual systems',
+            'Web and mobile interface design',
             'Design systems and component libraries',
             'Usability testing and iteration',
         ],
         sections: [
             {
                 heading: 'What you get',
-                body: 'Designs that survive contact with engineering, because they are built with how they will be implemented in mind. You get the flows, the screens, and the reasoning behind each decision — not a folder of unconnected mockups.',
+                body: 'Designs that survive contact with engineering, because the person designing them also builds software. You get the flows, the screens, and the reasoning behind each decision, not a folder of unconnected mockups.',
             },
             {
-                heading: 'How we work',
-                body: 'We map the full journey first, then prototype each interaction to minimise taps and cognitive load. Testing with real users guides the refinements, so choices are settled by evidence rather than opinion.',
+                heading: 'How I work',
+                body: 'I map the full user journey first, then prototype each interaction to minimise taps and cognitive load. Testing with real users guides the refinements, so choices are settled by evidence rather than opinion.',
             },
             {
                 heading: 'Who this is for',
-                body: 'Teams with a product that works but feels harder to use than it should, and teams starting something new who want the structure right before the build begins.',
+                body: 'Teams with a product that works but feels harder to use than it should, and founders starting something new who want the structure right before development begins. Design and build can be one engagement, with no handover gap between designer and developer.',
             },
         ],
-        relatedProjects: ['pizza-app'],
+        relatedProjects: ['pizza-app', 'courage-care-initiative'],
     },
     {
-        slug: '3d-animation',
-        name: '3D Environments & Animation',
-        tagline: 'Real-time 3D and motion work for brand and product awareness.',
+        slug: 'video-editing',
+        name: 'Video Editing',
+        tagline: 'Clean, well-paced edits for brands and creators.',
         description:
-            'Explorable 3D environments and animation for the web — modelled in Blender, rendered in the browser with React Three Fiber, and tuned to load fast.',
+            'Video editing for brands and creators — short-form social content, promotional videos, and product walkthroughs, cut to keep viewers watching.',
         includes: [
-            'Real-time 3D environments in the browser',
-            'Product and architectural visualisation',
-            'Motion graphics and brand reveal sequences',
-            'Blender modelling, lighting, and rendering',
-            'Performance optimisation for web delivery',
+            'Short-form edits for Reels, TikTok, and YouTube Shorts',
+            'Promotional and product videos',
+            'Colour, sound, captions, and motion graphics',
         ],
         sections: [
             {
                 heading: 'What you get',
-                body: 'Interactive 3D that runs in a browser tab rather than a download — modelled in Blender and delivered with React Three Fiber. Assets are optimised so the experience holds its frame rate away from a high-end desktop.',
-            },
-            {
-                heading: 'How we work',
-                body: 'The scene is built for the story it needs to tell, then reduced until it loads quickly without visibly losing fidelity. That optimisation pass is the difference between a demo and something you can put in front of customers.',
-            },
-            {
-                heading: 'Who this is for',
-                body: 'Brands and products that need to be shown rather than described — where letting someone move through a space communicates more than a page of copy.',
+                body: 'Edits with clear pacing, clean audio, and captions, delivered in the formats each platform needs. Often paired with a software or data project, so launch videos and product walkthroughs come from the same hands that built the product.',
             },
         ],
-        relatedProjects: ['room'],
+        relatedProjects: [],
     },
 ]
 
