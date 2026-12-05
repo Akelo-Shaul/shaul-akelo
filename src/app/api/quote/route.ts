@@ -1,4 +1,5 @@
 import { MAX_FILE_BYTES, MAX_TOTAL_BYTES } from "@/data/quote"
+import { DEFAULT_FROM_EMAIL, envValue } from "@/lib/env"
 
 // Quote submissions from the drawer. Email goes out via Resend's REST API over plain fetch —
 // no SDK dependency to install or keep updated.
@@ -6,14 +7,14 @@ import { MAX_FILE_BYTES, MAX_TOTAL_BYTES } from "@/data/quote"
 // Set these in the deploy environment (Vercel > Settings > Environment Variables):
 //   RESEND_API_KEY  — required to actually send
 //   QUOTE_TO_EMAIL  — where submissions land (defaults to hello@, forwarded by Cloudflare Email Routing)
-//   QUOTE_FROM_EMAIL— a sender on a domain you've verified with Resend
+//   QUOTE_FROM_EMAIL— optional sender; defaults to noreply@shaulakelo.com (verified in Resend)
 //
 // Without RESEND_API_KEY the route still validates and returns 200, logging the submission to the
 // server console. That keeps the form usable in local dev and stops a missing key from silently
 // looking like a broken form to a visitor.
 
-const TO = process.env.QUOTE_TO_EMAIL ?? 'hello@shaulakelo.com'
-const FROM = process.env.QUOTE_FROM_EMAIL ?? 'onboarding@resend.dev'
+const TO = envValue('QUOTE_TO_EMAIL', 'hello@shaulakelo.com')
+const FROM = envValue('QUOTE_FROM_EMAIL', DEFAULT_FROM_EMAIL)
 
 const escapeHtml = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -72,7 +73,7 @@ export async function POST(request: Request) {
         .map(([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`)
         .join('')}</table>`
 
-    const apiKey = process.env.RESEND_API_KEY
+    const apiKey = envValue('RESEND_API_KEY')
     if (!apiKey) {
         console.warn('[quote] RESEND_API_KEY is not set — logging submission instead of emailing.')
         console.info('[quote]', Object.fromEntries(rows), `${files.length} attachment(s)`)

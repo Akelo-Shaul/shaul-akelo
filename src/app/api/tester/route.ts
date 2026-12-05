@@ -5,8 +5,10 @@
 // defaulting to testers@shaulakelo.com (forwarded by Cloudflare Email Routing). Without a key the
 // sign-up is logged to the server console and still returns success.
 
-const TO = process.env.TESTER_TO_EMAIL ?? 'testers@shaulakelo.com'
-const FROM = process.env.QUOTE_FROM_EMAIL ?? 'onboarding@resend.dev'
+import { DEFAULT_FROM_EMAIL, envValue } from "@/lib/env"
+
+const TO = envValue('TESTER_TO_EMAIL', 'testers@shaulakelo.com')
+const FROM = envValue('QUOTE_FROM_EMAIL', DEFAULT_FROM_EMAIL)
 
 const MAX_FIELD = 200
 
@@ -49,7 +51,7 @@ export async function POST(request: Request) {
         .map(([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`)
         .join('')}</table>`
 
-    const apiKey = process.env.RESEND_API_KEY
+    const apiKey = envValue('RESEND_API_KEY')
     if (!apiKey) {
         console.warn('[tester] RESEND_API_KEY is not set — logging sign-up instead of emailing.')
         console.info('[tester]', Object.fromEntries(rows))
