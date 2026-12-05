@@ -14,6 +14,8 @@ type Props = {
     external?: boolean   // open the href in a new tab (for off-site links)
     morph?: boolean      // arrow-to-robot hover icon; opt out where several buttons sit together
     fullWidth?: boolean  // block CTA that fills its container (the bottom-nav menu)
+    type?: 'button' | 'submit'  // for the <button> form only; 'submit' makes it a form's submit button
+    disabled?: boolean
 }
 
 export default function Button({
@@ -25,6 +27,8 @@ export default function Button({
     external,
     morph = true,
     fullWidth,
+    type,
+    disabled,
 }: Props) {
     const sizing = fullWidth
         ? 'flex w-full items-center justify-center px-6 py-3'
@@ -99,7 +103,9 @@ export default function Button({
 
     return (
         <button
-            className={classes}
+            type={type}
+            disabled={disabled}
+            className={`${classes} disabled:opacity-50`}
             onClick={onClick}
             onMouseEnter={handleEnter}
             onMouseLeave={handleLeave}

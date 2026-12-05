@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Project, TesterProgram, TESTER_ANCHOR } from "@/data/projects"
+import Button from "@/components/ui/Button"
 
 // Sign-up for an app that is still in a store testing track (Rooted, on Google Play closed
 // testing). Play only lets a tester install once their Google account is on the track's tester
@@ -95,13 +96,11 @@ export default function TesterSignup({ project, tester }: { project: Project; te
                             testers list.
                         </p>
                         <div className="flex flex-wrap items-center gap-6">
-                            <button
+                            <Button
                                 type="submit"
+                                label={status === 'sending' ? 'Sending…' : 'Join the testers'}
                                 disabled={status === 'sending'}
-                                className="bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-black transition-opacity disabled:opacity-50"
-                            >
-                                {status === 'sending' ? 'Sending…' : 'Join the testers'}
-                            </button>
+                            />
                             {status === 'error' && (
                                 <p role="alert" className="text-sm text-red-300">{errorMsg}</p>
                             )}

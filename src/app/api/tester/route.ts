@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     if (!res.ok) {
         const detail = await res.text().catch(() => '')
         console.error('[tester] Resend rejected the request:', res.status, detail)
-        return Response.json({ error: 'Could not send right now. Please email me directly.' }, { status: 502 })
+        return Response.json({ error: `Could not send right now. Please email ${TO} directly.` }, { status: 502 })
     }
 
     return Response.json({ ok: true, delivered: true })
