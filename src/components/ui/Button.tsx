@@ -32,7 +32,9 @@ export default function Button({
 }: Props) {
     const sizing = fullWidth
         ? 'flex w-full items-center justify-center px-6 py-3'
-        : 'w-fit px-6 py-1'
+        // inline-flex so the box hugs the label: as a plain inline <a>, the 10px label sat on the
+        // parent font's baseline and the parent's descender space padded out the bottom.
+        : 'inline-flex w-fit items-center px-6 py-2.5'
     const classes = `${sizing}  ${textColor} ${outline ? '' : 'bg-black'}`
 
     const pathRef = useRef<SVGPathElement>(null)
