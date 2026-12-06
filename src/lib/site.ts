@@ -14,3 +14,9 @@ export const SITE_NAME = 'Shaul Akelo'
 /** Used as the OG/Twitter description wherever a page doesn't set something more specific. */
 export const SITE_DESCRIPTION =
   'Shaul Akelo is a software developer and data scientist in Nairobi, Kenya, building web applications, data pipelines, and interactive dashboards for businesses worldwide.'
+
+/**
+ * Google Tag Manager container. Loaded once for every route from the root layout via
+ * @next/third-parties; tags (GA4, conversions) are configured in the GTM dashboard, not here.
+ */
+export const GTM_ID = 'GTM-MF49XPBP'

@@ -13,7 +13,8 @@ import AnimatedFavicon from "@/components/layout/AnimatedFavicon";
 import { QuoteProvider } from "@/components/quote/QuoteContext";
 import QuoteShift from "@/components/quote/QuoteShift";
 import QuoteDrawer from "@/components/quote/QuoteDrawer";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { GTM_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 
 const display = Cormorant_Garamond({
@@ -156,6 +157,8 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
+      {/* One Google tag for the whole site. Analytics and other tags are managed in GTM. */}
+      <GoogleTagManager gtmId={GTM_ID} />
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
