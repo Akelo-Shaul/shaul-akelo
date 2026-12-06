@@ -12,6 +12,15 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 - **Lead tracking**: `generate_lead` when the quote form (`lead_type: quote`) or a tester sign-up
   (`lead_type: tester`) succeeds, and `contact_click` (`method: email | phone`) for any mailto/tel
   link. Helper: `src/lib/analytics.ts`.
+- **Projects page search, platform filter and Randomize** now work (they were static). Search
+  matches name, description, category, platform and tags; the platform list comes from the data.
+
+### Fixed
+
+- **Button text** sat high, with extra space underneath: buttons are now `inline-flex` with equal
+  top and bottom padding (`py-2.5`).
+- **Software project card background** now covers the buttons on tall cards (long descriptions)
+  instead of a fixed 160px band.
 
 ## [Unreleased] — 2026-12-05
 

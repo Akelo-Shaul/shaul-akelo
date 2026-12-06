@@ -50,9 +50,12 @@ export default function SWProjectCard({ project }: {project: Project}) {
             onMouseEnter={() => hoverTl.current?.play()}
             onMouseLeave={() => hoverTl.current?.reverse()}
         >
+            {/* On desktop: at least h-40, centred as before; on taller cards (a long description) it grows to the
+                card's height minus the 25px divider below (h-px + mb-6), so it still sits behind
+                the buttons. Mobile keeps the fixed h-40. */}
             <div 
                 ref={bgRef}
-                className="pointer-events-none absolute right-0 top-1/2 h-40 w-[50%] -translate-y-1/2 bg-cover bg-center opacity-0"
+                className="pointer-events-none absolute right-0 top-1/2 h-40 md:h-[calc(100%-25px)] md:min-h-40 w-[50%] -translate-y-1/2 bg-cover bg-center opacity-0"
                 style={{ 
                     backgroundImage: `url(${project.image || project.images?.[0]})`,
                     WebkitMaskImage: "linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,1))",
