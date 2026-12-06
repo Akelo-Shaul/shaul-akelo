@@ -10,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import Header from "@/components/layout/Header";
 import AnimatedFavicon from "@/components/layout/AnimatedFavicon";
+import ContactLinkTracker from "@/components/layout/ContactLinkTracker";
 import { QuoteProvider } from "@/components/quote/QuoteContext";
 import QuoteShift from "@/components/quote/QuoteShift";
 import QuoteDrawer from "@/components/quote/QuoteDrawer";
@@ -167,6 +168,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(graphSchema) }}
         />
         <AnimatedFavicon />
+        <ContactLinkTracker />
         <LoaderProvider>
           <QuoteProvider>
             <InitialLoader />

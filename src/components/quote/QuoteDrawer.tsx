@@ -15,6 +15,7 @@ import {
     services,
     timelines,
 } from "@/data/quote"
+import { trackEvent } from "@/lib/analytics"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -139,6 +140,7 @@ export default function QuoteDrawer() {
                 throw new Error(data.error ?? `Request failed (${res.status})`)
             }
             setStatus('sent')
+            trackEvent('generate_lead', { lead_type: 'quote', services: selectedServices.join(', ') || undefined })
         } catch (err) {
             setStatus('error')
             setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.')

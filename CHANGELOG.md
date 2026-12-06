@@ -3,6 +3,16 @@
 All notable changes to this project are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased] — 2026-12-06
+
+### Added
+
+- **Google Analytics (GA4)** through the Google tag `GTM-MF49XPBP` (GA4 stream `G-6NM1HNHZ7X`),
+  loaded from the root layout with `@next/third-parties`.
+- **Lead tracking**: `generate_lead` when the quote form (`lead_type: quote`) or a tester sign-up
+  (`lead_type: tester`) succeeds, and `contact_click` (`method: email | phone`) for any mailto/tel
+  link. Helper: `src/lib/analytics.ts`.
+
 ## [Unreleased] — 2026-12-05
 
 Rebrand to software development and data science, aimed at winning clients.

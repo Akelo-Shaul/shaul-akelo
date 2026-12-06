@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Project, TesterProgram, TESTER_ANCHOR } from "@/data/projects"
 import Button from "@/components/ui/Button"
+import { trackEvent } from "@/lib/analytics"
 
 // Sign-up for an app that is still in a store testing track (Rooted, on Google Play closed
 // testing). Play only lets a tester install once their Google account is on the track's tester
@@ -33,6 +34,7 @@ export default function TesterSignup({ project, tester }: { project: Project; te
                 throw new Error(data.error ?? `Request failed (${res.status})`)
             }
             setStatus('sent')
+            trackEvent('generate_lead', { lead_type: 'tester', app: project.name })
         } catch (err) {
             setStatus('error')
             setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.')
