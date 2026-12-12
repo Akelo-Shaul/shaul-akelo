@@ -126,7 +126,7 @@ export default function UICaseStudyScreen({ project }: { project: Project }) {
               </li>
             </ol>
           </nav>
-          <h1 className="text-9xl font-bold uppercase text-white">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold uppercase text-white break-words leading-none">
             {project.name}
           </h1>
           <p className="text-xl text-gray-100 tracking-wider font-thin max-w-2xl">
