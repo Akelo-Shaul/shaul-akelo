@@ -137,7 +137,7 @@ export default function UICaseStudyScreen({ project }: { project: Project }) {
             <div className="flex flex-wrap gap-6">
               {projectLink && <Button label="See Project" href={projectLink} external />}
               {project.tester && (
-                <Button label="Become a Tester" href={`#${TESTER_ANCHOR}`} outline morph={false} />
+                <Button label="Become a Tester" href={`#${TESTER_ANCHOR}`} light />
               )}
             </div>
           )}

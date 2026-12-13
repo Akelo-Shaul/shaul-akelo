@@ -102,6 +102,7 @@ export default function TesterSignup({ project, tester }: { project: Project; te
                                 type="submit"
                                 label={status === 'sending' ? 'Sending…' : 'Join the testers'}
                                 disabled={status === 'sending'}
+                                light
                             />
                             {status === 'error' && (
                                 <p role="alert" className="text-sm text-red-300">{errorMsg}</p>

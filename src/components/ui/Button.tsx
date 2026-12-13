@@ -9,6 +9,7 @@ type Props = {
     label: string
     href?: string
     outline?: boolean
+    light?: boolean      // white fill with black text, for contrast on dark backgrounds
     textColor?: string
     onClick?: () => void
     external?: boolean   // open the href in a new tab (for off-site links)
@@ -22,7 +23,8 @@ export default function Button({
     label,
     href,
     outline,
-    textColor = "text-white",
+    light,
+    textColor = light ? "text-black" : "text-white",
     onClick,
     external,
     morph = true,
@@ -35,7 +37,7 @@ export default function Button({
         // inline-flex so the box hugs the label: as a plain inline <a>, the 10px label sat on the
         // parent font's baseline and the parent's descender space padded out the bottom.
         : 'inline-flex w-fit items-center px-6 py-2.5'
-    const classes = `${sizing}  ${textColor} ${outline ? '' : 'bg-black'}`
+    const classes = `${sizing}  ${textColor} ${outline ? '' : light ? 'bg-white' : 'bg-black'}`
 
     const pathRef = useRef<SVGPathElement>(null)
     const ready = useRef(false)          // plugin loaded, so morphing back is safe
