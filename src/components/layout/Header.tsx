@@ -7,13 +7,16 @@ import Button from "../ui/Button"
 import { useQuote } from "../quote/QuoteContext"
 
 // Routes whose top section has a light background — the header needs dark text there.
-const lightRoutes = ["/about", "/contact"]
+// Matched by prefix, so "/services" also covers every /services/[slug] page.
+const lightRoutes = ["/about", "/contact", "/start", "/services"]
+const isLight = (path: string) =>
+  lightRoutes.some((r) => path === r || path.startsWith(`${r}/`))
 
 export default function Header() {
   const { introDone } = useLoader()
   const { openQuote } = useQuote()
   const pathname = usePathname()
-  const onLight = lightRoutes.includes(pathname)
+  const onLight = isLight(pathname)
 
   return (
     <motion.header
