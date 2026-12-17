@@ -1,3 +1,5 @@
+import { REPLY_TIME } from "./quote"
+
 export type FAQ = {
     question: string
     answer: string
@@ -14,7 +16,7 @@ export const faqs: FAQ[] = [
     },
     {
         question: 'How do I get a proposal for my project?',
-        answer: 'Share your idea through the contact form or the Get a Quote button with as much detail as possible. I\'ll review it and reply with a tailored proposal covering scope, timeline, and cost.',
+        answer: `Share your idea through the Get a Quote form with as much detail as possible, including your budget and timeline. I'll review it and reply ${REPLY_TIME} with a tailored proposal covering scope, timeline, and cost.`,
     },
     {
         question: 'I already have a clear concept — can we skip ahead?',

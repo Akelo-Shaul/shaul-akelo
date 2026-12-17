@@ -2,6 +2,7 @@
 import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
 import FeatureProjects from "@/components/home/FeatureProjects";
+import Proof from "@/components/home/Proof";
 import Testimonials from "@/components/home/Testimonials";
 import CTA from "@/components/home/CTA";
 
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <About />
       <FeatureProjects />
+      <Proof />
       <Testimonials />
       <CTA />
     </div>

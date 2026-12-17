@@ -18,6 +18,7 @@ export default function Manifesto() {
             let manifestoSplit: SplitText | null = null
             if (manifestoTextRef.current) {
                 manifestoSplit = new SplitText(manifestoTextRef.current, {
+                    aria: "none",
                     type: "lines",
                     linesClass: "line"
                 })
@@ -48,6 +49,7 @@ export default function Manifesto() {
 
             if (imgSectTextRef.current) {
                 const imgSectSplit = new SplitText(imgSectTextRef.current, {
+                    aria: "none",
                     type: "lines,words",
                     linesClass: "line"
                 })

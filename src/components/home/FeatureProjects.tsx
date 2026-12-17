@@ -15,6 +15,7 @@ export default function FeatureProjects() {
       const ctx = gsap.context(() => {
         if (featureProjectsTextRef.current) {
           featureProjectsTextSplit = new SplitText(featureProjectsTextRef.current, {
+            aria: "none",
             type: "lines",
             linesClass: "line"
           })

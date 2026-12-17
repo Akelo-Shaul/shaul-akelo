@@ -14,6 +14,7 @@ export default function CTA() {
         const ctx = gsap.context(() => {
         if (ctaTextRef.current) {
             ctaTextSplit = new SplitText(ctaTextRef.current, {
+            aria: "none",
             type: "lines",
             linesClass: "line"
             })

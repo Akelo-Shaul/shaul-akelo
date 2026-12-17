@@ -8,6 +8,7 @@ import {
     ACCEPTED_FILE_TYPES,
     MAX_FILE_BYTES,
     MAX_TOTAL_BYTES,
+    REPLY_TIME,
     budgets,
     designStatus,
     platforms,
@@ -16,6 +17,7 @@ import {
     timelines,
 } from "@/data/quote"
 import { trackEvent } from "@/lib/analytics"
+import { getSource } from "@/lib/source"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -132,6 +134,9 @@ export default function QuoteDrawer() {
         form.set('design', design)
         form.set('budget', budget)
         form.set('timeline', timeline)
+        // Which platform's bio link first brought them here (lib/source.ts), for the email.
+        const source = getSource()
+        form.set('source', source)
 
         try {
             const res = await fetch('/api/quote', { method: 'POST', body: form })
@@ -140,7 +145,7 @@ export default function QuoteDrawer() {
                 throw new Error(data.error ?? `Request failed (${res.status})`)
             }
             setStatus('sent')
-            trackEvent('generate_lead', { lead_type: 'quote', services: selectedServices.join(', ') || undefined })
+            trackEvent('generate_lead', { lead_type: 'quote', services: selectedServices.join(', ') || undefined, source: source || undefined })
         } catch (err) {
             setStatus('error')
             setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.')
@@ -183,6 +188,9 @@ export default function QuoteDrawer() {
                             <p className="max-w-sm text-sm text-black/60 md:pt-4">
                                 Tell me about what you&apos;re building and I&apos;ll come back with scope,
                                 timeline and a detailed proposal.
+                                <span className="mt-3 block text-[11px] uppercase tracking-widest text-black">
+                                    I reply {REPLY_TIME}
+                                </span>
                             </p>
                         </header>
 
@@ -192,8 +200,7 @@ export default function QuoteDrawer() {
                             <div className="py-20">
                                 <p className="text-3xl">Thanks — that&apos;s through.</p>
                                 <p className="mt-4 max-w-md text-sm text-black/60">
-                                    I&apos;ll review the details and get back to you by email, usually within
-                                    two working days.
+                                    I&apos;ll review the details and get back to you by email, usually {REPLY_TIME}.
                                 </p>
                                 <button
                                     type="button"
@@ -342,6 +349,9 @@ export default function QuoteDrawer() {
                                     >
                                         {status === 'sending' ? 'Sending…' : 'Submit'}
                                     </button>
+                                    <p className="mt-4 text-[11px] uppercase tracking-widest text-black/45">
+                                        You&apos;ll hear back {REPLY_TIME}.
+                                    </p>
                                 </div>
                             </form>
                         )}

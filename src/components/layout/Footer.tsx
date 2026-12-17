@@ -12,11 +12,6 @@ const socials = [
   { label: "X",         href: "https://x.com/AkeloShaul21681" },
 ]
 
-const legal = [
-  { label: "Privacy policy",     href: "" },
-  { label: "Terms & conditions", href: "" },
-]
-
 export default function Footer() {
   const pathname = usePathname()
   const { transitioning } = useLoader()
@@ -72,7 +67,7 @@ export default function Footer() {
         </ul>
       </nav>
 
-      {/* Bottom row: copyright · socials · legal */}
+      {/* Bottom row: copyright · socials · credit */}
       <div className="relative z-10 w-full px-5 md:px-8 pb-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs uppercase tracking-widest">
           {/* left: copyright + socials. On mobile the copyright gets its own line and the socials
@@ -95,16 +90,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* right: legal — same mobile treatment, so the links stay on one row and the
-              "Crafted by" credit drops below instead of wrapping into them. */}
+          {/* right: credit */}
           <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {legal.map((l) => (
-                <Link key={l.label} href={l.href || "#"} className="opacity-70 transition-opacity hover:opacity-100">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
             <span className="flex items-center gap-2 opacity-70">
               Crafted by
               <a

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Button from "../ui/Button";
 import { gsap, SplitText, ScrollTrigger } from "@/lib/gsap";
+import { startYear } from "@/data/proof";
 import SectionLabel from "../ui/SectionLabel";
 
 export default function About() {
@@ -13,6 +14,7 @@ export default function About() {
             let aboutTextSplit: SplitText | null = null
             if (aboutTextRef.current) {
                 aboutTextSplit = new SplitText(aboutTextRef.current, {
+                    aria: "none",
                     type: "lines",
                     linesClass: "line"
                 })
@@ -53,7 +55,7 @@ export default function About() {
 
     
     return (
-        <section ref={aboutRef} className="about h-[60vh] md:h-[80vh] w-full bg-white flex flex-col md:items-center justify-center gap-4 md:gap-10 p-5 md:p-8">
+        <section ref={aboutRef} className="about min-h-[60vh] md:min-h-[80vh] w-full bg-white flex flex-col md:items-center justify-center gap-4 md:gap-10 p-5 md:p-8">
             <SectionLabel label="ABOUT SHAUL AKELO" dark />
 
             <p ref={aboutTextRef} className="md:text-center text-black text-3xl md:text-5xl font-medium max-w-3xl">
@@ -63,6 +65,14 @@ export default function About() {
             solutions that help businesses make
             better decisions, faster.
             </p>
+
+            {/* Experience line, in the display serif and grey so it reads as an aside to the
+                statement above. The year count comes from data/proof.ts and updates itself. */}
+            {startYear !== null && (
+                <p className="md:text-center font-sans italic text-gray-500 text-xl md:text-2xl">
+                    {new Date().getFullYear() - startYear} years of programming, since {startYear}
+                </p>
+            )}
 
             <Button label="WHO I AM" href="/about" />
         </section>

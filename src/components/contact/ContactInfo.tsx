@@ -6,6 +6,7 @@ import { useLoader } from "../layout/LoaderContext";
 import { useQuote } from "../quote/QuoteContext";
 import { useEffect, useRef } from "react";
 import { gsap, SplitText, ScrollTrigger } from "@/lib/gsap";
+import { REPLY_TIME } from "@/data/quote";
 
 export default function ContactInfo() {
 
@@ -25,6 +26,7 @@ export default function ContactInfo() {
 
             if (contactInfoTextRef.current) {
                 contactInfoSplit = new SplitText(contactInfoTextRef.current, {
+                    aria: "none",
                     type: "lines",
                     linesClass: "line"
                 })
@@ -52,6 +54,7 @@ export default function ContactInfo() {
 
             if (imgSectTextRef.current) {
                 const imgSectSplit = new SplitText(imgSectTextRef.current, {
+                    aria: "none",
                     type: "lines,words",
                     linesClass: "line"
                 })
@@ -100,6 +103,7 @@ export default function ContactInfo() {
             <div className="md:my-20 flex  flex-col md:flex-row text-black border-t border-gray-300 pt-4 gap-8">
                 <div className="flex-1">
                     <SectionLabel label="GET IN TOUCH" dark/>
+                    <p className="mt-4 text-gray-600">I reply to every enquiry {REPLY_TIME}.</p>
                 </div>
                 <div className="flex flex-col md:flex-row flex-1 gap-4">
                     <div className="flex-1">

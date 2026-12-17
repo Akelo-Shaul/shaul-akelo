@@ -81,7 +81,7 @@ export default function FeatureProjectsList() {
                             >
                                 <h3
                                     className={`text-black text-xl font-medium transition-colors duration-300
-                                        ${isActive ? 'md:text-black' : 'md:text-black/25'}
+                                        ${isActive ? 'md:text-black' : 'md:text-black/60'}
                                         `}
                                 >
                                     {project.name}
@@ -92,7 +92,7 @@ export default function FeatureProjectsList() {
                                         <span
                                             key={tag}
                                             className={`rounded-full border px-2 py-1 text-[10px] font-semibold tracking-widest transition-colors duration-300 ${
-                                                isActive ? 'border-black/60 text-black' : 'border-black/15 text-black/30'
+                                                isActive ? 'border-black/60 text-black' : 'border-black/15 text-black/60'
                                             }`}
                                         >{tag}</span>
                                     ))}
@@ -101,7 +101,7 @@ export default function FeatureProjectsList() {
                             
                                 <span
                                     className={`text-black text-2xl transition-colors duration-300 ${
-                                    isActive ? 'md:text-black' : 'md:text-black/25'
+                                    isActive ? 'md:text-black' : 'md:text-black/60'
                                     }`}
                                     aria-hidden
                                 >

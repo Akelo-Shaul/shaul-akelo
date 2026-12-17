@@ -31,6 +31,10 @@ export const budgets = [
 
 export const timelines = ['ASAP', '1–3 months', '3–6 months', 'Flexible'] as const
 
+// How quickly enquiries get a reply. Shown on the contact page, in the quote drawer (before and
+// after submitting) and in the FAQ, so changing it here updates every promise at once.
+export const REPLY_TIME = 'within two working days'
+
 // Upload limits. Mirrored in the API route — keep the two in sync.
 export const MAX_FILE_BYTES = 10 * 1024 * 1024        // 10MB per file
 export const MAX_TOTAL_BYTES = 25 * 1024 * 1024       // 25MB per submission

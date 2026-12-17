@@ -1,8 +1,10 @@
-type Testimonial = {
+export type Testimonial = {
     quote: string
     name: string
     role: string
-    photo: string
+    // A real photo of this person, with their permission. Leave it out and the slider shows
+    // their initials instead — never a stand-in image.
+    photo?: string
 }
 
 
@@ -12,14 +14,12 @@ export const testimonials: Testimonial[] = [
       'Unrivaled customer service, cutting edge design and quality. Shaul is firmly lodged in our list of preferred collaborators for any project where craft matters.',
     name: 'Isaac Nyabuto',
     role: 'Managing Director, Citicloud Technology',
-    photo: '/testimonials/vaidas.jpg',
   },
   {
     quote:
       'Working with Shaul felt less like a vendor relationship and more like a design partnership. Every detail was considered, every deadline met without compromise.',
     name: 'Carol Claris',
     role: 'CEO, Café Polyglotte Kenya',
-    photo: '/testimonials/sarah.jpg',
   },
   // {
   //   quote:
@@ -33,7 +33,6 @@ export const testimonials: Testimonial[] = [
       'A rare combination of technical mastery and genuine creative vision. Shaul made our most ambitious specifications feel achievable, then exceeded them.',
     name: 'Elisha Abade',
     role: 'Professor, University of Nairobi',
-    photo: '/testimonials/hannah.jpg',
   },
   // {
   //   quote:

@@ -67,6 +67,7 @@ export async function POST(request: Request) {
         ['Timeline', value('timeline')],
         ['Links', value('links')],
         ['Brief', brief],
+        ['Came from', value('source').slice(0, 200)],
     ].filter(([, v]) => v !== '') as [string, string][]
 
     const html = `<h2>New quote request</h2><table cellpadding="6">${rows

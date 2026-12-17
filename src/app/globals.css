@@ -30,3 +30,25 @@ body {
   display: inline-block;
 }
 
+/* Loader rise-in (InitialLoader.tsx). Pure CSS so it plays from first paint, before JS loads.
+   `backwards` holds the start state during each letter's delay; no `forwards`, so once it ends
+   the letter falls back to its resting style and GSAP's inline styles for the exit take over —
+   a filled CSS animation would override them. Ease matches GSAP's expo.out. */
+.intro-char {
+  display: inline-block;
+  animation: intro-char-in 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes intro-char-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-char {
+    animation: none;
+  }
+}
+

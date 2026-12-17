@@ -33,6 +33,7 @@ export default function Hero() {
         let heroSplit: SplitText | null = null
         if (herotitleRef.current) {
             heroSplit = new SplitText(herotitleRef.current, {
+                aria: "none",
                 type: "lines",
                 linesClass: "line"
             })

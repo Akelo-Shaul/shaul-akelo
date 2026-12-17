@@ -11,6 +11,7 @@ import BottomNav from "@/components/layout/BottomNav";
 import Header from "@/components/layout/Header";
 import AnimatedFavicon from "@/components/layout/AnimatedFavicon";
 import ContactLinkTracker from "@/components/layout/ContactLinkTracker";
+import SourceCapture from "@/components/layout/SourceCapture";
 import { QuoteProvider } from "@/components/quote/QuoteContext";
 import QuoteShift from "@/components/quote/QuoteShift";
 import QuoteDrawer from "@/components/quote/QuoteDrawer";
@@ -169,6 +170,7 @@ export default function RootLayout({
         />
         <AnimatedFavicon />
         <ContactLinkTracker />
+        <SourceCapture />
         <LoaderProvider>
           <QuoteProvider>
             <InitialLoader />
