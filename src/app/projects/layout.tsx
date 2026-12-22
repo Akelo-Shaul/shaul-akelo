@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Selected work by Shaul Akelo — shipped Android and web software, UI/UX case studies, and interactive 3D web experiments, with live links and Play Store listings.',
+    'Selected work by Shaul Akelo — shipped web and mobile software and UI/UX case studies, with live links.', // was: ...UI/UX case studies, and interactive 3D web experiments, with live links and Play Store listings.
   alternates: {
     canonical: '/projects',
   },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: '/projects',
     title: 'Projects — Shaul Akelo',
     description:
-      'Selected work by Shaul Akelo — shipped Android and web software, UI/UX case studies, and interactive 3D web experiments, with live links and Play Store listings.',
+      'Selected work by Shaul Akelo — shipped web and mobile software and UI/UX case studies, with live links.', // was: ...UI/UX case studies, and interactive 3D web experiments, with live links and Play Store listings.
   },
 }
 

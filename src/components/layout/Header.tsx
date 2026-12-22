@@ -8,7 +8,7 @@ import { useQuote } from "../quote/QuoteContext"
 
 // Routes whose top section has a light background — the header needs dark text there.
 // Matched by prefix, so "/services" also covers every /services/[slug] page.
-const lightRoutes = ["/about", "/contact", "/start", "/services"]
+const lightRoutes = ["/about", "/contact", "/start", "/services", "/discovery-sprint"]
 const isLight = (path: string) =>
   lightRoutes.some((r) => path === r || path.startsWith(`${r}/`))
 
@@ -27,8 +27,8 @@ export default function Header() {
         onLight ? "text-black" : "text-white"
       }`}
     >
-      {/* spacer keeps the title centered on desktop */}
-      <div className="hidden flex-1 md:block" />
+      {/* spacer, matching the right-hand column, keeps the title centered */}
+      <div className="flex-1" />
 
       <div className="flex flex-1 justify-center">
         <Link href="/" className="text-xl md:text-2xl">
@@ -36,15 +36,18 @@ export default function Header() {
         </Link>
       </div>
 
-      <div className="hidden flex-1 justify-end md:flex">
+      <div className="flex flex-1 justify-end">
         {/* Opens the quote drawer rather than navigating — no href, so Button renders a
-            <button> and the onClick fires. */}
-        <Button
-          label="Get a Quote"
-          onClick={openQuote}
-          outline
-          textColor={onLight ? "text-black" : "text-white"}
-        />
+            <button> and the onClick fires. Outline, with the label and icon in the accent
+            colour; it reads on both the dark and the light page tops.
+            (Was: text-black on light pages, text-white on dark ones.) */}
+        <div className="hidden md:block">
+          <Button label="Get a Quote" onClick={openQuote} outline textColor="text-[#8D742A]" />
+        </div>
+        {/* Phones: the same action as an icon only, in the same top-right spot. */}
+        <div className="-mr-2 md:hidden">
+          <Button label="Get a Quote" onClick={openQuote} outline iconOnly textColor="text-[#8D742A]" />
+        </div>
       </div>
     </motion.header>
   )

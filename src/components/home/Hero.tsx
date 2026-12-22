@@ -72,11 +72,12 @@ export default function Hero() {
         <section ref={heroRef} className="hero relative w-full min-h-dvh">
 
             <div ref={containerRef} className="absolute inset-0 overflow-hidden">
-                <div ref={imageRef} className="absolute inset-0 opacity-40">
-                    {/* Decorative backdrop rendered at 40% opacity behind the hero text, so it
-                        doesn't need full detail — q=50 roughly halves the payload of what is the
-                        page's LCP element. */}
-                    <Image src="/bgg.webp" alt="" fill priority quality={50} className="object-cover" />
+                <div ref={imageRef} className="absolute inset-0 opacity-80">
+                    {/* Decorative backdrop: Kenya county map with a dashboard and a mobile app.
+                        The image is already dark, with a calm band behind the headline, so it only
+                        needs light dimming. q=75 keeps the thin map lines from smearing; the
+                        source is ~70 KB, so the LCP payload stays small. */}
+                    <Image src="/hero.webp" alt="" fill priority quality={75} className="object-cover" />
                 </div>
             </div>
 

@@ -59,7 +59,7 @@ export const services: Service[] = [
                 body: 'Founders turning an idea into a first product, and businesses that have outgrown spreadsheets and off-the-shelf tools. If you already have a clear concept, we can skip discovery and quote directly from your scope.',
             },
         ],
-        relatedProjects: ['rooted', 'courage-care-initiative', 'mazemob'],
+        relatedProjects: ['rooted', 'courage-care-initiative' /* , 'mazemob' */],
     },
     {
         slug: 'data-science',
@@ -119,25 +119,26 @@ export const services: Service[] = [
         ],
         relatedProjects: ['pizza-app', 'courage-care-initiative'],
     },
-    {
-        slug: 'video-editing',
-        name: 'Video Editing',
-        tagline: 'Clean, well-paced edits for brands and creators.',
-        description:
-            'Video editing for brands and creators — short-form social content, promotional videos, and product walkthroughs, cut to keep viewers watching.',
-        includes: [
-            'Short-form edits for Reels, TikTok, and YouTube Shorts',
-            'Promotional and product videos',
-            'Colour, sound, captions, and motion graphics',
-        ],
-        sections: [
-            {
-                heading: 'What you get',
-                body: 'Edits with clear pacing, clean audio, and captions, delivered in the formats each platform needs. Often paired with a software or data project, so launch videos and product walkthroughs come from the same hands that built the product.',
-            },
-        ],
-        relatedProjects: [],
-    },
+    // Video editing is paused so the site sells one focus (software + data). Uncomment to bring it back.
+    // {
+    //     slug: 'video-editing',
+    //     name: 'Video Editing',
+    //     tagline: 'Clean, well-paced edits for brands and creators.',
+    //     description:
+    //         'Video editing for brands and creators — short-form social content, promotional videos, and product walkthroughs, cut to keep viewers watching.',
+    //     includes: [
+    //         'Short-form edits for Reels, TikTok, and YouTube Shorts',
+    //         'Promotional and product videos',
+    //         'Colour, sound, captions, and motion graphics',
+    //     ],
+    //     sections: [
+    //         {
+    //             heading: 'What you get',
+    //             body: 'Edits with clear pacing, clean audio, and captions, delivered in the formats each platform needs. Often paired with a software or data project, so launch videos and product walkthroughs come from the same hands that built the product.',
+    //         },
+    //     ],
+    //     relatedProjects: [],
+    // },
 ]
 
 export function getService(slug: string): Service | undefined {

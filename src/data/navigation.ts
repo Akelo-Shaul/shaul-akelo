@@ -2,6 +2,7 @@ export const navLinks = [
     { label: 'Home',     href: '/' },
     { label: 'About',    href: '/about' },
     { label: 'Services', href: '/services' },
+    { label: 'Discovery Sprint', href: '/discovery-sprint' },
     { label: 'Projects', href: '/projects' },
     { label: 'Contact',  href: '/contact' },
 ]

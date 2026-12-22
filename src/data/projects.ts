@@ -55,17 +55,18 @@ export function getProjectLink(project: Project): string | undefined {
 }
 
 export const softwareProjects: Project[] = [
-  {
-    slug: 'mazemob',
-    name: 'MazeMob',
-    category: 'Software',
-    subCategory: 'mobile',
-    description: 'A published Android maze game — procedurally generated levels, touch-first controls, and a lightweight ad-supported build, designed, developed, and shipped end to end on Google Play.',
-    tags: ['ANDROID DEVELOPMENT', 'MOBILE APP', 'GOOGLE PLAY'],
-    icon: 'monitor',
-    image: 'https://res.cloudinary.com/ddtzd3o9n/image/upload/v1785231263/maze_ksuh5g.png',
-    playstore: 'https://play.google.com/store/apps/details?id=com.shaulakelo.mazemob',
-  },
+  // MazeMob (personal game) is hidden: it does not speak to client work. Uncomment to restore it.
+  // {
+  //   slug: 'mazemob',
+  //   name: 'MazeMob',
+  //   category: 'Software',
+  //   subCategory: 'mobile',
+  //   description: 'A published Android maze game — procedurally generated levels, touch-first controls, and a lightweight ad-supported build, designed, developed, and shipped end to end on Google Play.',
+  //   tags: ['ANDROID DEVELOPMENT', 'MOBILE APP', 'GOOGLE PLAY'],
+  //   icon: 'monitor',
+  //   image: 'https://res.cloudinary.com/ddtzd3o9n/image/upload/v1785231263/maze_ksuh5g.png',
+  //   playstore: 'https://play.google.com/store/apps/details?id=com.shaulakelo.mazemob',
+  // },
   {
     slug: 'rooted',
     name: 'Rooted',
@@ -214,7 +215,9 @@ export const projects: Project[] = [
   ...softwareProjects,
   ...uiuxProjects,
   ...animationProjects,
-  roomProject,
+  // The Room (3D experiment) is hidden: it does not speak to client work. Uncomment to restore
+  // it, along with the Interactive 3D tab in components/projects/ProjectsTabbar.tsx.
+  // roomProject,
 ]
 
 /**

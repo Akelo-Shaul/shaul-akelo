@@ -1,4 +1,5 @@
 import { REPLY_TIME } from "./quote"
+import { discoverySprint as sprint } from "./sprint"
 
 export type FAQ = {
     question: string
@@ -8,7 +9,13 @@ export type FAQ = {
 export const faqs: FAQ[] = [
     {
         question: 'What kind of work do you do?',
-        answer: 'I build software and data solutions for businesses that move fast: full-stack web applications, APIs, and Android apps on the software side, data pipelines, analytics, and interactive dashboards on the data side, and UI/UX design for web and mobile apps. I also take on a small amount of video editing for brands and product launches.',
+        answer: 'I build software and data solutions for businesses that move fast: full-stack web applications, APIs, and Android apps on the software side, data pipelines, analytics, and interactive dashboards on the data side, and UI/UX design for web and mobile apps.',
+        // Video editing removed from this answer. Previous ending:
+        // '... and UI/UX design for web and mobile apps. I also take on a small amount of video editing for brands and product launches.'
+    },
+    {
+        question: 'Can I start small before committing to a full project?',
+        answer: `Yes. The ${sprint.name} is ${sprint.duration.toLowerCase()} at a fixed ${sprint.price}: we agree the scope, I sketch wireframes of the key screens, and you get a fixed price and timeline for the full build. You keep everything whatever you decide, and if you go ahead, the ${sprint.price} comes off the project price.`,
     },
     {
         question: 'Who do you typically work with?',

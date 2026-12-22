@@ -6,6 +6,8 @@ import { bookingUrl, freeDownload, startOffer } from "@/data/start"
 import { getService } from "@/data/services"
 import { caseStudyProjects } from "@/data/projects"
 import { REPLY_TIME } from "@/data/quote"
+import { discoverySprint as sprint } from "@/data/sprint"
+import SprintButton from "@/components/sprint/SprintButton"
 
 // The page every social bio links to. Kept out of search results (noindex, and not in the
 // sitemap): it repeats the services copy, and it exists for visitors arriving from a profile,
@@ -31,6 +33,24 @@ export default function StartPage() {
                 <p className="text-xl text-gray-600 max-w-2xl">{startOffer.body}</p>
                 <StartCTAs bookingUrl={bookingUrl} />
                 <p className="text-[11px] uppercase tracking-widest text-black/60">I reply {REPLY_TIME}</p>
+            </section>
+
+            {/* The fixed-price first step: social visitors are colder, so offer the small yes early. */}
+            <section className="px-5 md:px-8 py-16 border-t border-black/10 flex flex-col gap-6">
+                <SectionLabel label={`${sprint.name} · ${sprint.duration} · ${sprint.price}`} dark />
+                <h2 className="text-3xl md:text-4xl md:font-medium max-w-2xl leading-tighter">
+                    {sprint.headline}
+                </h2>
+                <p className="text-lg text-gray-600 max-w-3xl">{sprint.summary}</p>
+                <ul className="flex flex-col gap-2 max-w-3xl">
+                    {sprint.promises.map((p) => (
+                        <li key={p.title} className="text-lg"><span className="font-medium">{p.title}.</span> <span className="text-gray-600">{p.body}</span></li>
+                    ))}
+                </ul>
+                <div className="flex flex-wrap gap-3">
+                    <SprintButton placement="start" />
+                    <Link href={`/${sprint.slug}`} className="self-center text-xs font-bold uppercase tracking-widest hover:underline">What&apos;s included</Link>
+                </div>
             </section>
 
             {/* Data case studies: appear once the data-science service lists them. */}

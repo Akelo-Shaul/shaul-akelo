@@ -2,13 +2,16 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { services } from "@/data/services"
 import Button from "@/components/ui/Button"
+import SprintButton from "@/components/sprint/SprintButton"
+import { discoverySprint as sprint } from "@/data/sprint"
 import SectionLabel from "@/components/ui/SectionLabel"
 import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
     title: 'Services',
     description:
-        'Software development, data science, and UI/UX design services from Nairobi — web apps, APIs, data pipelines, dashboards, and app design, plus video editing.',
+        // Was: ...and app design, plus video editing.
+        'Software development, data science, and UI/UX design services from Nairobi — web apps, APIs, data pipelines, dashboards, and app design.',
     alternates: {
         canonical: '/services',
     },
@@ -17,7 +20,8 @@ export const metadata: Metadata = {
         url: '/services',
         title: 'Services — Shaul Akelo',
         description:
-            'Software development, data science, and UI/UX design services from Nairobi — web apps, APIs, data pipelines, dashboards, and app design, plus video editing.',
+            // Was: ...and app design, plus video editing.
+            'Software development, data science, and UI/UX design services from Nairobi — web apps, APIs, data pipelines, dashboards, and app design.',
     },
 }
 
@@ -73,12 +77,16 @@ export default function ServicesPage() {
                 <h2 className="text-3xl md:text-4xl md:font-medium max-w-xl leading-tighter">
                     Not sure which one you need?
                 </h2>
+                {/* Was: "Most projects touch more than one. Share your idea and I'll shape it into a
+                    proposal that covers the whole scope." Now points undecided visitors at the sprint. */}
                 <p className="text-lg text-gray-600 max-w-3xl">
-                    Most projects touch more than one. Share your idea and I&apos;ll shape it into a
-                    proposal that covers the whole scope.
+                    Start with a {sprint.name}: {sprint.duration.toLowerCase()}, {sprint.price} fixed. You get a
+                    written scope, wireframes and a fixed estimate for the full build. Keep all of it
+                    whatever you decide, and if you go ahead, the fee comes off the project price.
                 </p>
-                <div>
-                    <Button label="GET IN TOUCH" href="/contact" />
+                <div className="flex flex-wrap gap-3">
+                    <SprintButton placement="services" />
+                    <Button label="HOW IT WORKS" href={`/${sprint.slug}`} outline textColor="text-black" morph={false} />
                 </div>
             </section>
         </div>

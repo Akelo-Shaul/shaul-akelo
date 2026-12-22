@@ -5,6 +5,7 @@ import FeatureProjects from "@/components/home/FeatureProjects";
 import Proof from "@/components/home/Proof";
 import Testimonials from "@/components/home/Testimonials";
 import CTA from "@/components/home/CTA";
+import SprintOffer from "@/components/home/SprintOffer";
 
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <About />
       <FeatureProjects />
+      <SprintOffer />
       <Proof />
       <Testimonials />
       <CTA />

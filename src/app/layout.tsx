@@ -112,7 +112,7 @@ const graphSchema = {
         "React",
         "Next.js",
         "Python",
-        "Video Editing",
+        // "Video Editing",
       ],
       homeLocation: {
         "@type": "Place",

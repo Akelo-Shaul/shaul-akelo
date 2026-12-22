@@ -6,7 +6,8 @@ interface ProjectsTabbarProps {
 const tabs = [
     { key: 'software', label: 'Software' },
     { key: 'uiux', label: 'UI/UX Design' },
-    { key: 'animation', label: 'Interactive 3D' },
+    // Interactive 3D tab hidden while the site focuses on client work. Uncomment to restore it.
+    // { key: 'animation', label: 'Interactive 3D' },
 ] as const
 
 export default function ProjectsTabbar({ selectedTab, onChangeTab }: ProjectsTabbarProps) {

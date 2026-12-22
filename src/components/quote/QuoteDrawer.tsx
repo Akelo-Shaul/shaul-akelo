@@ -4,12 +4,14 @@ import { useLenis } from "lenis/react"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { useQuote } from "./QuoteContext"
+import { discoverySprint } from "@/data/sprint"
 import {
     ACCEPTED_FILE_TYPES,
     MAX_FILE_BYTES,
     MAX_TOTAL_BYTES,
     REPLY_TIME,
     budgets,
+    SPRINT_BUDGET,
     designStatus,
     platforms,
     projectStages,
@@ -54,7 +56,7 @@ const inputClass =
     'w-full border border-black/25 bg-transparent px-4 py-4 text-sm text-black placeholder:text-[11px] placeholder:uppercase placeholder:tracking-widest placeholder:text-black/45 focus:border-black focus:outline-none'
 
 export default function QuoteDrawer() {
-    const { open, closeQuote } = useQuote()
+    const { open, closeQuote, presetServices } = useQuote()
     const lenis = useLenis()
     const pathname = usePathname()
     const panelRef = useRef<HTMLDivElement>(null)
@@ -98,6 +100,18 @@ export default function QuoteDrawer() {
             closeQuote()
         }
     }, [pathname, closeQuote])
+
+    // A Discovery Sprint button (or any openQuoteWith caller) ticks its services on open. Merged
+    // with what the visitor already picked, so reopening never throws their choices away. Applied
+    // during render rather than in an effect (React's "adjust state when a prop changes" pattern);
+    // each openQuoteWith call passes a fresh array, so every click applies once.
+    const [appliedPreset, setAppliedPreset] = useState<string[] | null>(null)
+    if (open && presetServices && presetServices !== appliedPreset) {
+        setAppliedPreset(presetServices)
+        setSelectedServices((prev) => Array.from(new Set([...prev, ...presetServices])))
+        // A sprint enquiry has a known price, so fill the budget too, unless one is already picked.
+        if (presetServices.includes(discoverySprint.quoteService) && !budget) setBudget(SPRINT_BUDGET)
+    }
 
     // Move focus into the panel when it opens, for keyboard and screen-reader users.
     useEffect(() => {

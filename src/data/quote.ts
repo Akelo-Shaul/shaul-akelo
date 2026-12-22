@@ -1,11 +1,14 @@
 // Options for the "Get a quote" drawer. Kept here (not in the component) so the copy can be
 // tuned without touching form logic, and so the API route can validate against the same lists.
 
+import { discoverySprint } from './sprint'
+
 export const services = [
+    'Discovery Sprint',     // the fixed-price first step, see data/sprint.ts
     'Software Development',
     'Data Science & Dashboards',
     'UI/UX Design',
-    'Video Editing',
+    // 'Video Editing',  // paused, see the video-editing service in data/services.ts
     'Other',
 ] as const
 
@@ -21,7 +24,11 @@ export const projectStages = [
 
 export const designStatus = ['Yes, I have designs', 'No, I need design', 'I am a designer'] as const
 
+/** Budget for a sprint-only enquiry; preselected when the form is opened from a sprint button. */
+export const SPRINT_BUDGET = `Sprint only (${discoverySprint.price})`
+
 export const budgets = [
+    SPRINT_BUDGET,
     'Under $1k',
     '$1k – $5k',
     '$5k – $15k',
