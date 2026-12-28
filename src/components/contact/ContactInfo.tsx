@@ -7,6 +7,7 @@ import { useQuote } from "../quote/QuoteContext";
 import { useEffect, useRef } from "react";
 import { gsap, SplitText, ScrollTrigger } from "@/lib/gsap";
 import { REPLY_TIME } from "@/data/quote";
+import { WHATSAPP_URL } from "@/lib/site";
 
 export default function ContactInfo() {
 
@@ -110,9 +111,18 @@ export default function ContactInfo() {
                         <p>Call Me</p>
                         <a href="tel:+254115089122" className="hover:underline">+254 115 089 122</a>
                     </div>
-                    <div className="flex-1">
-                        <p>Email Me</p>
-                        <a href="mailto:hello@shaulakelo.com" className="hover:underline">hello@shaulakelo.com</a>
+                    {/* Stacked like the "Need Help? / Worked With Me?" column below. */}
+                    <div className="flex-1 flex flex-col gap-4">
+                        <div>
+                            <p>Email Me</p>
+                            <a href="mailto:hello@shaulakelo.com" className="hover:underline">hello@shaulakelo.com</a>
+                        </div>
+                        <div>
+                            <p>Chat on WhatsApp</p>
+                            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                                +254 115 089 122
+                            </a>
+                        </div>
                     </div>
                 </div>
 

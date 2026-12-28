@@ -8,6 +8,8 @@ import { useLoader } from "./LoaderContext"
 import { navLinks } from "@/data/navigation"
 import SectionLabel from "../ui/SectionLabel"
 import Button from "../ui/Button"
+import { WHATSAPP_URL } from "@/lib/site"
+import { FaWhatsapp } from "react-icons/fa"
 import { useQuote } from "../quote/QuoteContext"
 
 // Smooth, expressive easing (expo-out feel) so nothing snaps.
@@ -260,12 +262,27 @@ export default function BottomNav() {
 
                   {/* Full-width CTA — shares the Button component so it gets the same
                       arrow-to-robot hover morph as every other button on the site. */}
-                  <motion.div variants={fadeUp} className="mt-6">
-                    <Button
-                      label="Get a Quote"
-                      onClick={() => { closeMenu(); openQuote() }}
-                      fullWidth
-                    />
+                  <motion.div variants={fadeUp} className="mt-6 flex items-center gap-3">
+                    <div className="flex-1">
+                      <Button
+                        label="Get a Quote"
+                        onClick={() => { closeMenu(); openQuote() }}
+                        fullWidth
+                      />
+                    </div>
+                    {/* Bare WhatsApp-green icon, no background; the link box is just the icon,
+                        sized close to the quote button's height. */}
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeMenu}
+                      aria-label="Chat on WhatsApp"
+                      title="Chat on WhatsApp"
+                      className="shrink-0 text-[#25D366] transition-opacity hover:opacity-80"
+                    >
+                      <FaWhatsapp className="block h-9 w-9" aria-hidden />
+                    </a>
                   </motion.div>
                 </motion.div>
               </div>

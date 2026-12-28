@@ -20,3 +20,12 @@ export const SITE_DESCRIPTION =
  * @next/third-parties; tags (GA4, conversions) are configured in the GTM dashboard, not here.
  */
 export const GTM_ID = 'GTM-MF49XPBP'
+
+/**
+ * WhatsApp click-to-chat, on the same number as the phone links. Opens WhatsApp (app or web)
+ * with a starter message already typed, so the visitor only has to press send.
+ */
+export const WHATSAPP_NUMBER = '254115089122'
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Shaul, I found you through your website and I'd like to talk about a project."
+)}`
