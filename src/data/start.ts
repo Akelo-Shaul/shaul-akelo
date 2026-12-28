@@ -30,4 +30,11 @@ export const bioLinks = {
     x:         'https://www.shaulakelo.com/start?utm_source=x&utm_medium=social&utm_campaign=bio',
     youtube:   'https://www.shaulakelo.com/start?utm_source=youtube&utm_medium=social&utm_campaign=bio',
     tiktok:    'https://www.shaulakelo.com/start?utm_source=tiktok&utm_medium=social&utm_campaign=bio',
+
+    // WhatsApp sends no referrer, so an untagged link from it shows up in GA4 as "(direct)" and
+    // can't be told apart from someone typing the URL. Tag every link you share there, and use
+    // the campaign to tell the placements apart.
+    whatsapp:       'https://www.shaulakelo.com/start?utm_source=whatsapp&utm_medium=social&utm_campaign=bio',     // Business profile "Website" field
+    whatsappStatus: 'https://www.shaulakelo.com/start?utm_source=whatsapp&utm_medium=social&utm_campaign=status',  // Status updates
+    whatsappChat:   'https://www.shaulakelo.com/start?utm_source=whatsapp&utm_medium=social&utm_campaign=chat',    // chats, groups, channel, broadcasts
 } as const
